@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour Toi ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* bouton */
+#startBtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 20px 40px;
+  font-size: 22px;
+  background: pink;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* contenu */
+#content {
+  display: none;
+  padding: 20px;
+  animation: fadeIn 2s;
+}
+
+img {
+  width: 260px;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 0 25px pink;
+}
+
+#text {
+  margin-top: 20px;
+  white-space: pre-line;
+  font-size: 18px;
+}
+
+/* animation fade */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* coeurs */
+.heart {
+  position: absolute;
+  color: pink;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {transform: translateY(-10px);}
+  100% {transform: translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<button id="startBtn">Clique ici ❤️</button>
+
+<div id="content">
+  <h1>💖 Surprise 💖</h1>
+  <img src="photo.jpg">
+  <div id="text"></div>
+</div>
+
+<audio id="music" autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<script>
+const message = `HI chérie ❤️,
+Ouais, sois pas étonnée… effectivement tu mérites mieux que ça.
+
+D’abord, laisse-moi te dire H-J-N à toi 🎉✨
+
+J’suis pas un poète, mais je fais l’effort d’être ce que tu attends réellement de moi.
+C’est vrai que souvent je suis un peu chélou 😄, mais c’est pour te faire rire.
+
+Moi, j’ai jamais été parfait… alors que toi tu l’es 😌✨
+
+TOUT ÇA pour te dire :
+JOYEUX ANNIVERSAIRE 🎂🎉
+
+JE T’AIME ❤️
+
+Que tous tes rêves se réalisent 💫
+
+Bonne chance pour ton examen 💪
+Va et ramène le trophée 🏆
+
+BOOOOOM 💥
+H-J-N ❤️`;
+
+document.getElementById("startBtn").onclick = () => {
+  document.getElementById("startBtn").style.display = "none";
+  document.getElementById("content").style.display = "block";
+  document.getElementById("music").play();
+  typeWriter();
+};
+
+/* texte animé */
+let i = 0;
+function typeWriter() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, 40);
+  }
+}
+
+/* coeurs */
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
